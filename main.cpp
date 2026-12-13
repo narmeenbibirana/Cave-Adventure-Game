@@ -149,7 +149,7 @@ void forge(){
     cout<<"What do you do? (1-2): ";
     cin>>choice;
     cin.ignore();
-}
+
 
 //Topic: Switch Statement
 switch (choice){
@@ -171,3 +171,117 @@ switch (choice){
     }
     pauseStory();
 }
+
+
+bool stalactites(){
+    cout<<"\n The ceiling RUMBLES. 'Guess the drips (1-10).'\n"<<"'Guess wrong twice and stones will fall!'\n";
+    int secret = rollDice(10);
+    int guesses=2;
+    bool safe = false;
+    while (guesses>0){
+        int guess;
+        cout<<"Your guess (1-10): ";
+        cin>>guess;
+        cin.ignore();
+        guesses--;
+
+        if (guess== secret){
+            cout<<"The rumble stops. You may pass!\n";
+            safe = true;
+            break;
+        }
+        else if(guess<secret){
+            cout<<"TOO LOW! Guesses left: "<<guesses<<"\n";
+        }
+        else{
+            cout<<"TOO HIGH! Guesses left: "<<guesses<<"\n";
+        }
+    }
+    if (!safe){
+        int dmg=rollDice(6);
+        cout<<"Stones rain down! You lose"<<dmg<<"HP.\n";
+    hp-=dmg;
+    }
+    pauseStory();
+    return hp>0;
+}
+
+    //Topic: Player chooses their action each round
+    void goblinFight(){
+        printGoblin();
+        int goblinHp=12;
+        int round =1;
+
+        //Topic: do while loop (runs at least once)
+    do{
+        cout<<"--- Round "<<round<< "---\n"
+            <<"Goblin HP: " << goblinHp << "  |  Your HP: "<<hp<<"\n"
+            <<"Your move:\n"
+            <<" [1] Slash attack (2-8 dmg, risky)\n"
+            <<" [2] Guarded strike (1-4 dmg, take half damage)\n"
+            <<" [3] Throw a torch (needs 1 torch, 3-6 dmg)\n"
+            <<" [4] Try to RUN away\n";
+            int move;
+            cout<<"Choose(1-4): ";
+            cin>>move;
+            cin.ignore();
+
+            bool ranAway = false;
+            //Topc: switch inside combat
+            switch(move){
+                case 1:{
+                int dmg=hasSword ? rollDice(7)+1 :rollDice(4); //ternary
+                cout<<"You strike for "<<dmg<<"damage!\n";
+                goblinHp-=dmg;
+                break;
+            }
+            case 2:{
+                int dmg=rollDice(4);
+                cout<<"Guarded strike for "<<dmg<<"damage.\n";
+                goblinHp-=dmg;
+                int hit= rollDice(3)/2+ 1;
+                cout<<" The goblin scratches you for "<<hit<<"(your guard held!).\n";
+                hp-=hit;
+                break;
+            }
+            case 3:
+                if(torches > 0){
+                    torches--;
+                    int dmg=rollDice(4)+2;
+                    cout<<"WHOOSH! The burning torch hits for "<<dmg<<"!\n";
+                    goblinHp-=dmg;
+                }
+                else{
+                    cout<<" No torches left! The goblin cackles.\n";
+                }
+                break;
+                case 4:{
+                int escape=rollDice(10);
+                if (escape>6){
+                    cout<<"You sprint into a side tunnel and escape!\n";
+                    ranAway=true;
+                }
+                else{
+                    int hit=rollDice(4);
+                    cout<<"Too slow! It slashes you for "<<hit<<" as you flee!\n";
+                    hp -=hit;
+                }
+                break;
+            }
+            default:
+                cout<<"You hesitate... the goblin takes a free swing!\n";
+                hp -=rollDice(4);
+        }
+        if(ranAway || goblinHp< 0 || hp <= 0) break;
+        if (goblinHp>0){
+            int hit=rollDice(5);
+            cout<<"The goblin claws you for "<<hit<<" damage.\n";
+            hp -=hit;
+        }
+        round++;
+        pauseStory();
+    }
+
+
+    
+    }
