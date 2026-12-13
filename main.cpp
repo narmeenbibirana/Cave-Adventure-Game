@@ -29,3 +29,55 @@ void printRepeat(char symbol, int times){
 void takeDamage(int *health, int amount){
     *health = *health-amount;
 }
+// function with arrays 
+
+bool hasItem(string items[], int count, string name) {
+    for (int i = 0; i < count; i++) {
+        if (items[i] == name) {
+            return true;
+        }
+    }
+    return false;
+}
+
+
+void addItem(string items[], int *count, string name) {
+    if (*count < MAX_ITEMS) {
+        items[*count] = name;
+        (*count)++;
+    } else {
+        cout << "Your inventory is full!\n";
+    }
+}
+
+void drawInventory(string items[], int count) {
+    cout << "Items: ";
+    if (count == 0) {
+        cout << "(empty)";
+    }
+    for (int i = 0; i < count; i++) {
+        cout << "[" << items[i] << "] ";
+    }
+    cout << "\n";
+}
+
+
+void drawHealthBar(int health) {
+    int filled = health / 5;          // 100 health = 20 blocks
+    if (filled < 0) {
+        filled = 0;
+    }
+
+    string color = GREEN;
+    if (health <= 50) {
+        color = YELLOW;
+    }
+    if (health <= 25) {
+        color = RED;
+    }
+
+    cout << "HP: " << color << "[";
+    printRepeat('#', filled);
+    printRepeat('-', 20 - filled);
+    cout << "]" << RESET << " " << health << "/100\n";
+}
