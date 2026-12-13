@@ -142,3 +142,32 @@ void crossroads() {
     }
     pauseStory();
 }
+
+void forge(){
+    cout<<"\n A dwarven forge! 'Wares: [1] Sword - 10g [2] Leave'\n";
+    int choice;
+    cout<<"What do you do? (1-2): ";
+    cin>>choice;
+    cin.ignore();
+}
+
+//Topic: Switch Statement
+switch (choice){
+    case 1:
+        if (gold >= 10) {
+            gold -= 10;
+            hasSword = true;
+            cout<<"\nThe sword hums in your hand. Fine steel!\n";
+        }
+        else{
+            cout<<"\n'Not enough gold, surface-dweller!'\n";
+        }
+        break;
+        case 2:
+            cout<<"\nThe shopkeeper waves you away.\n";
+            break;
+        default:
+            cout<<"\nThe shopkeeper blinks, confused.\n";
+    }
+    pauseStory();
+}
