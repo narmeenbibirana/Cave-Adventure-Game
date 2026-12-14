@@ -173,6 +173,11 @@ switch (choice){
     pauseStory();
 }
 
+unsigned int seed = 12345;
+int rollDice(int sides) {
+    seed = seed * 1103515245 + 12345;
+    return (seed / 65536) % sides + 1;
+}
 
 bool stalactites(){
     cout<<"\n The ceiling RUMBLES. 'Guess the drips (1-10).'\n"<<"'Guess wrong twice and stones will fall!'\n";
@@ -281,6 +286,155 @@ bool stalactites(){
         pauseStory();
     }
 
+while (goblinHp>0 && hp>0);
 
-    
+//Topic: fofr loop to collect loot
+if(goblinHp <=0 && hp>0){
+    int loot =0;
+    for(int i=0;i<3;i++) loot +=4;
+    cout<<"\n The goblin drops "<<loot<<" gold coins!\n";
+    gold+=loot;
+    score+=10; 
+}
+pauseStory();
+}
+
+//Topic: function with a 1D array
+
+bool isStrongRope(int arr[], int size, int pick) {
+    if (pick<1 || pick>size) return false;
+    return arr[pick-1]==1;
+}
+
+bool ropeBridge() {
+    cout << "\n  Three ropes hold the bridge. One is strong, two snap!\n"
+         << "  Rope [1]  Rope [2]  Rope [3]\n";
+//Topic: 1D array
+    int ropes[3]={0, 0, 0};
+    ropes[1]=1;  //the middle rope (rope 2) is always the strong one
+
+    int pick;
+    cout<<"  Which rope do you trust? (1-3): ";
+    cin>>pick;
+    cin.ignore();
+
+    if (pick<1 || pick>3){
+        cout<<"  You pull at empty air and tumble! (-5 HP)\n";
+        hp-=5;
     }
+    else if (isStrongRope(ropes, 3, pick)){    // passing the array to a function
+        cout<<" The rope holds firm! You swing across safely.\n";
+        score+=10;
+    }
+    else{
+        cout<<"  SNAP! You fall, losing 4 HP.\n";
+        hp-=4;
+    }
+    pauseStory();
+    return hp>0;
+}
+
+//Topic: recursion - this function calls ITSELF
+int unlockDoor(int level){
+    if (level>3) {                            // base case - stops recursion
+        cout<<"  The last rune glows. The door rumbles open!\n";
+        return 0;
+    }
+    cout<<"\n  Rune question " << level << " of 3:\n";
+    int answer;
+    if (level==1){
+        cout<<"  'I add 3 to myself and get 7. What am I?' ";
+        cin>>answer;
+        cin.ignore();
+        if(answer==4){
+            cout<<"  Correct! Blue glow.\n";
+            return unlockDoor(level + 1); }
+    }
+    else if(level==2){
+        cout<<" 'What is 5 times 3 minus 2?' ";
+        cin>>answer;
+        cin.ignore();
+        if(answer==13){
+            cout<<"  Correct! Green glow.\n";
+            return unlockDoor(level + 1);
+        }
+    }
+    else{
+        cout<<" 'I am not alive but I eat wood. What am I? (1 word) ' ";
+        string w;
+        cin>>w;
+        w=toLowerCase(w);
+        cin.ignore();
+        if(w=="fire"){
+            cout<<"  Correct! Red glow.\n";
+            return unlockDoor(level+1);
+        }
+    }
+    cout<<"  The rune dims. 'Try again, mortal.'\n";
+    return unlockDoor(level);//recursive call-repeats
+}
+
+void skeletonDoor(){
+    cout<<"\n A SKELETON GUARDIAN rises! 'Answer 3 riddles for the key!'\n";
+    unlockDoor(1);
+    cout<<"\n The skeleton bows and hands you the ANCIENT KEY.\n";
+    hasKey=true;
+    score+=15;
+    pauseStory();
+}
+//Topic: Function with 2D array-the column size(3)must be written
+int checkTile(int g[][3], int row,int col){
+    return g[row-1][col- 1];
+}
+
+
+//Topic: Pass by reference- fills both row and col for the caller
+void readPosition(int &row, int &col){
+    cout<<"Dig where? Row (1-3): ";
+    cin>>row;
+    cin.ignore();
+    cout<<"Dig where? Column (1-3): ";
+    cin>>col;
+    cin.ignore();
+}
+bool spiderGrid(){
+    cout<<"\n A 3x3 grid of stone tiles. One hides the EMERALD HEART,\n"
+        <<"  one hides a spider nest!\n"
+        <<"     col  1   2   3\n"
+        <<"  row 1  [ ] [ ] [ ]\n"
+        <<"  row 2  [ ] [ ] [ ]\n"
+        <<"  row 3  [ ] [ ] [ ]\n";
+
+//Topic: 2D array + nested for loops
+    int grid[3][3];
+    for(int r=0; r<3; r++)
+        for(int c=0; c<3;c++)
+            grid[r][c]=0;
+    grid[1][2]=1;  //emerald: always row 2,column 3
+    grid[0][0]=2;   //spider nest: always row 1, column 1
+
+    int row;
+    int col;
+    readPosition(row, col);                    //the row and col are filled by reference
+if (row>=1 && row<=3 && col>=1 && col<=3){
+        int tile=checkTile(grid, row, col);  //passing the 2D array to a function
+        if(tile==1){
+            cout<<"\n THE EMERALD HEART! It glows brighter than any torch!\n";
+            foundEmerald=true;
+            score+=50;
+        }
+        else if(tile==2){
+            int dmg=2;
+            cout<<" SPIDER NEST! You flee, bitten. (-"<<dmg<<" HP)\n";
+            hp-=dmg;
+        }
+        else{
+            cout<<"Just cold stone. Try again another time.\n";
+        }
+    }
+    else{
+        cout<<"You dig outside the grid. Nothing happens.\n";
+    }
+    pauseStory();
+    return hp>0;
+}
