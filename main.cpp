@@ -1,8 +1,7 @@
 #include<iostream>
 #include<fstream>
 #include<string>
-#include<ctime>
-#include<cstdlib>
+
 using namespace std;
 
 // Player State
@@ -46,34 +45,39 @@ void showStats() {
          << "  |  Torches: " << torches << "\n";
     cout << "==============================================================\n";
 }
-// TOPIC: function with a return value + random numbers
-int rollDice(int sides) {
-    return rand() % sides + 1;
-}
 
-// TOPIC: string manipulation with a for loop
+
 string toLowerCase(string text) {
     for (int i = 0; i < (int)text.length(); i++) {
         if (text[i] >= 'A' && text[i] <= 'Z') text[i] = text[i] - 'A' + 'a';
     }
     return text;
 }
+void heal(int &health, int amount) {
+    health += amount;
+    if (health > 20) health = 20;
+}
+bool useTorch(int *torchPtr) {
+    if (*torchPtr > 0) {
+        (*torchPtr)--;          
+        return true;
+    }
+    return false;
+}
 void printCave() {
-    cout << R"ART(
-
-        .      *         .           *        .      *
-      _.--''''''''''''''''''''''''''''''''--._
-   .-'    .       *          .        .       '-.
- .'   .      __.---''''''''''''''''---.__    .    '.
-/    .   .-''   VVV  VVVV  VVV  VVVV  VVV  ''-.     \
-|  \|/   /   VV                          VV   \  \|/ |
-|  -O-   | V                                  V |  -O- |
-|  /|\   | |                                  | |  /|\ |
-|   |    | |    .    .     .     .     .     | |   |  |
-|___|____|_|__________________________________|_|___|_|
- /\  ^^  /\  ~~   ^^   /\    ~~    ^^   /\  ~~  /\  ^^
-
-)ART";
+    cout << "\n"
+         << "        .      *         .           *        .      *\n"
+         << "      _.--''''''''''''''''''''''''''''''''--._\n"
+         << "   .-'    .       *          .        .       '-.\n"
+         << " .'   .      __.---''''''''''''''''---.__    .    '.\n"
+         << "/    .   .-''   VVV  VVVV  VVV  VVVV  VVV  ''-.     \\\n"
+         << "|  \\|/   /   VV                          VV   \\  \\|/ |\n"
+         << "|  -O-   | V                                  V |  -O- |\n"
+         << "|  /|\\   | |                                  | |  /|\\ |\n"
+         << "|   |    | |    .    .     .     .     .     | |   |  |\n"
+         << "|___|____|_|__________________________________|_|___|_|\n"
+         << " /\\  ^^  /\\  ~~   ^^   /\\    ~~    ^^   /\\  ~~  /\\  ^^\n"
+         << "\n";
 }
 void printDragon() {
     cout << "\n"
@@ -85,34 +89,33 @@ void printDragon() {
 }
 
 void printGoblin() {
-    cout << R"ART(
-
-     ,___                          ___,
-     \   `-._      _______     _.-'   /
-      \   .-'    .'  ___  '.   '-.   /
-       `-'      /  ,'   `.  \      `-'
-               |  | (@) (@) |  |
-               |   \  ,_,  /   |
-               |    \ \_/ /    |
-                \  .-`VvVvV'-. /
-                 `-._______.-'
-                   /|  |  |\
-             _____/ |  |  | \_____
-            /  ,--. | _|_ | .--,  \
-           /  /    \|/   \|/    \  \    /|
-          (  (  |)  |     |  (|  )  )  / |
-           \  \_/   |_____|   \_/  /  /__|
-            \_/     /  |  \     \_/    ||
-                   /   |   \            ||
-                  /_/\_|_/\_\
-                   ||     ||
-                  _||_   _||_
-                 (____) (____)
-
-  A WILD GOBLIN ATTACKS!
-
-)ART";
+    cout << "\n"
+         << "     ,___                          ___,\n"
+         << "     \\   `-._      _______     _.-'   /\n"
+         << "      \\   .-'    .'  ___  '.   '-.   /\n"
+         << "       `-'      /  ,'   `.  \\      `-'\n"
+         << "               |  | (@) (@) |  |\n"
+         << "               |   \\  ,_,  /   |\n"
+         << "               |    \\ \\_/ /    |\n"
+         << "                \\  .-`VvVvV'-. /\n"
+         << "                 `-._______.-'\n"
+         << "                   /|  |  |\\\n"
+         << "             _____/ |  |  | \\_____\n"
+         << "            /  ,--. | _|_ | .--,  \\\n"
+         << "           /  /    \\|/   \\|/    \\  \\    /|\n"
+         << "          (  (  |)  |     |  (|  )  )  / |\n"
+         << "           \\  \\_/   |_____|   \\_/  /  /__|\n"
+         << "            \\_/     /  |  \\     \\_/    ||\n"
+         << "                   /   |   \\            ||\n"
+         << "                  /_/\\_|_/\\_\\\n"
+         << "                   ||     ||\n"
+         << "                  _||_   _||_\n"
+         << "                 (____) (____)\n"
+         << "\n"
+         << "  A WILD GOBLIN ATTACKS!\n"
+         << "\n";
 }
+
 void crossroads() {
     cout << "\n  The tunnel splits into three ways:\n"
          << "  [1] Wet passage (water sounds)\n"
@@ -123,10 +126,9 @@ void crossroads() {
     cin >> choice;
     cin.ignore();
 
-    
+   
     if (choice == 1) {
-        if (torches > 0) {                       
-            torches--;
+        if (useTorch(&torches)) {                // TOPIC: nested if + pointer (&torches = address)
             cout << "\n  You light a torch and swim the cold water.\n"
                  << "  You find 10 gold in an old boot! (-2 HP)\n";
             gold += 10; hp -= 2;
@@ -151,7 +153,6 @@ void forge(){
     cin.ignore();
 
 
-//Topic: Switch Statement
 switch (choice){
     case 1:
         if (gold >= 10) {
@@ -206,13 +207,11 @@ bool stalactites(){
     return hp>0;
 }
 
-    //Topic: Player chooses their action each round
     void goblinFight(){
         printGoblin();
         int goblinHp=12;
         int round =1;
 
-        //Topic: do while loop (runs at least once)
     do{
         cout<<"--- Round "<<round<< "---\n"
             <<"Goblin HP: " << goblinHp << "  |  Your HP: "<<hp<<"\n"
@@ -227,10 +226,10 @@ bool stalactites(){
             cin.ignore();
 
             bool ranAway = false;
-            //Topc: switch inside combat
+         
             switch(move){
                 case 1:{
-                int dmg=hasSword ? rollDice(7)+1 :rollDice(4); //ternary
+                int dmg=hasSword ? rollDice(7)+1 :rollDice(4); 
                 cout<<"You strike for "<<dmg<<"damage!\n";
                 goblinHp-=dmg;
                 break;
