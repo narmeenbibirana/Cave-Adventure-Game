@@ -135,10 +135,12 @@ void crossroads() {
         } else {
             cout << "\n  No torches! The dark water scares you back.\n";
         }
-    } else if (choice == 2) {
+    }
+    else if(choice == 2) {
         cout << "\n  A goblin campfire! You sneak past and grab 5 gold.\n";
         gold += 5;
-    } else {
+    }
+    else {
         cout << "\n  Bats swarm you! You duck and cover. (-3 HP, +1 torch)\n";
         hp -= 3; torches++;
     }
@@ -286,7 +288,8 @@ bool stalactites(){
         pauseStory();
     }
 
-while (goblinHp>0 && hp>0);
+while(goblinHp>0 && hp>0);
+
 
 //Topic: fofr loop to collect loot
 if(goblinHp <=0 && hp>0){
@@ -299,6 +302,8 @@ if(goblinHp <=0 && hp>0){
 pauseStory();
 }
 
+
+
 //Topic: function with a 1D array
 
 bool isStrongRope(int arr[], int size, int pick) {
@@ -306,9 +311,13 @@ bool isStrongRope(int arr[], int size, int pick) {
     return arr[pick-1]==1;
 }
 
+
 bool ropeBridge() {
     cout << "\n  Three ropes hold the bridge. One is strong, two snap!\n"
          << "  Rope [1]  Rope [2]  Rope [3]\n";
+
+
+
 //Topic: 1D array
     int ropes[3]={0, 0, 0};
     ropes[1]=1;  //the middle rope (rope 2) is always the strong one
@@ -333,6 +342,8 @@ bool ropeBridge() {
     pauseStory();
     return hp>0;
 }
+
+
 
 //Topic: recursion - this function calls ITSELF
 int unlockDoor(int level){
@@ -374,6 +385,7 @@ int unlockDoor(int level){
     return unlockDoor(level);//recursive call-repeats
 }
 
+
 void skeletonDoor(){
     cout<<"\n A SKELETON GUARDIAN rises! 'Answer 3 riddles for the key!'\n";
     unlockDoor(1);
@@ -382,6 +394,10 @@ void skeletonDoor(){
     score+=15;
     pauseStory();
 }
+
+
+
+
 //Topic: Function with 2D array-the column size(3)must be written
 int checkTile(int g[][3], int row,int col){
     return g[row-1][col- 1];
@@ -397,14 +413,15 @@ void readPosition(int &row, int &col){
     cin>>col;
     cin.ignore();
 }
+
+
 bool spiderGrid(){
     cout<<"\n A 3x3 grid of stone tiles. One hides the EMERALD HEART,\n"
-        <<"  one hides a spider nest!\n"
-        <<"     col  1   2   3\n"
-        <<"  row 1  [ ] [ ] [ ]\n"
-        <<"  row 2  [ ] [ ] [ ]\n"
-        <<"  row 3  [ ] [ ] [ ]\n";
-
+        <<"one hides a spider nest!\n"
+        <<"   col  1   2   3\n"
+        <<"row 1  [ ] [ ] [ ]\n"
+        <<"row 2  [ ] [ ] [ ]\n"
+        <<"row 3  [ ] [ ] [ ]\n";
 //Topic: 2D array + nested for loops
     int grid[3][3];
     for(int r=0; r<3; r++)
