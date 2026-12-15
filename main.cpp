@@ -455,3 +455,146 @@ if (row>=1 && row<=3 && col>=1 && col<=3){
     pauseStory();
     return hp>0;
 }
+
+bool dragonFight() {
+    printDragon();
+    if (hasSword) {
+        cout << "  Your sword gleams! You strike true...\n"
+             << "  The dragon staggers... and FALLS. You win its respect!\n";
+        return true;
+    }
+    cout << "  Bare-handed against a dragon?! It bats you aside! (-10 HP)\n";
+    hp -= 10;
+    return hp > 0;
+}
+
+
+void gameOver() {
+    cout << "\n   __                         _\n"
+         << "  / _| _ _ _ _ _   _   / _ \\_   ____ _ __\n"
+         << " | |  _ / ` | ' ` _ \\ / _ \\ | | | \\ \\ / / _ \\ '__|\n"
+         << "  \\__|\\_,|| || ||\\__|  \\_/  \\/ \\__|_|\n\n"
+         << "  Explorer: " << name << "  |  Score: " << score << "\n\n";
+}
+
+void victory() {
+    cout << "\n _   ____  _   _  _        ____ _   _  __\n"
+         << " \\ \\ / / _ \\| | | | \\ \\      / /_ | \\ | |/ __|\n"
+         << "  \\ V / | | | | | |  \\ \\ /\\ / / | ||  \\| | |  _\n"
+         << "   | || || | || |   \\ V  V /  | || |\\  | |_|\n"
+         << "   || \\__/ \\_/     \\/\\/  |_|| \\|\\__|\n\n"
+         << "  You escaped with the EMERALD HEART!\n"
+         << "  Explorer: " << name << "  |  Gold: " << gold
+         << "  |  FINAL SCORE: " << score + 100 << "\n\n";
+}
+
+
+int main() {
+    cout << "\n  ~~ THE LEGEND OF THE EMERALD HEART ~~\n"
+    << "  A cave adventure written in C++ for students.\n";
+    printCave();
+
+    // TOPIC: file handling  offer to resume a saved game
+    if (loadGame()) {
+        string ans;
+        cout << "  A saved journey was found! Resume it? (y/n): ";
+        getline(cin, ans);
+        if (toLowerCase(ans) != "y") {
+            cout << "\n  Explorer, what is your name? ";
+            getline(cin, name);
+            hp = 20; gold = 0; torches = 2;
+            hasSword = hasKey = foundEmerald = false; score = 0; stage = 0;
+        } else {
+            cout << "\n  Welcome back, " << name << "!\n";
+        }
+    } else {
+        cout << "  Explorer, what is your name? ";
+        getline(cin, name);
+    }
+
+    pauseStory();
+
+    // TOPIC: POINTER and REFERENCE variables
+    int *hpPtr = &hp;        // pointer: stores the ADDRESS of hp
+    int &goldRef = gold;     // reference: another NAME for gold
+    cout << "  (Your health lives at memory address " << hpPtr
+         << " and holds " << *hpPtr << " HP. Gold: " << goldRef << ")\n";
+
+    bool running = true;
+
+    // TOPIC: the main game loop
+    while (running) {
+        showStats();
+        cout << "\n  MAIN MENU\n"
+             << "   [1] Explore deeper\n"
+             << "   [2] Rest (+2 HP)\n"
+             << "   [3] Check backpack\n"
+             << "   [4] Shop: buy torch (5 gold)\n"
+             << "   [5] Save game\n"
+             << "   [6] Quit\n";
+        int choice;
+        cout << "  Your choice (1-6): ";
+        cin >> choice; cin.ignore();
+
+        // TOPIC: switch drives the menu
+        switch (choice) {
+            case 1: {
+                // TOPIC: switch picks the next story event in a fixed order
+                switch (stage) {
+                    case 0: crossroads();   stage++; break;
+                    case 1: goblinFight();  stage++; break;
+                    case 2: stalactites();  stage++; break;
+                    case 3: ropeBridge();   stage++; break;
+                    case 4: forge();        stage++; break;
+                    case 5: skeletonDoor(); stage++; break;
+                    case 6:
+                        spiderGrid();
+                        if (foundEmerald) stage++;   // dig again until you find it
+                        break;
+                    default:                         
+                        if (dragonFight()) victory();
+                        else gameOver();
+                        running = false;
+                }
+                if (hp <= 0 && running) { gameOver(); running = false; }
+                break;
+            }
+            case 2:
+                if (hp < 20) { heal(hp, 2);     // TOPIC: pass by reference
+                    cout << "\n  You rest by the fire. HP is now " << hp << ".\n"; }
+                else cout << "\n  You are already at full health!\n";
+                pauseStory();
+                break;
+            case 3: {
+                cout << "\n  --- BACKPACK ---\n";
+                cout << (hasSword ? "  * Steel Sword\n" : "  - (no sword)\n");
+                cout << (hasKey ? "  * Ancient Key\n" : "  - (no key)\n");
+                cout << (foundEmerald ? "  * THE EMERALD HEART!\n" : "  - (Emerald Heart not found yet)\n");
+                cout << "  * " << torches << " torch(es)\n";
+                pauseStory();
+                break;
+            }
+            case 4:
+                if (gold >= 5) {
+                    gold -= 5; torches++;
+                    cout << "\n  You buy a crackling torch. Torches: " << torches << "\n";
+                } else {
+                    cout << "\n  Not enough gold (need 5). Go fight goblins!\n";
+                }
+                pauseStory();
+                break;
+            case 5:
+                saveGame();
+                break;
+            case 6:
+                saveGame();
+                cout << "\n  Your progress has been saved. See you soon!\n\n";
+                running = false;
+                break;
+            default:
+                cout << "\n  The cave ignores your confusion. Pick 1 to 6.\n";
+        }
+    }
+    return 0;
+}
+
