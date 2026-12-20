@@ -1,17 +1,15 @@
 #include<iostream>
 #include<fstream>
 #include<string>
-
 using namespace std;
-
-// Player State
+//Player state
 string name;
 int hp = 20, gold = 0, torches = 2;
 bool hasSword = false, hasKey = false, foundEmerald = false;
 int score = 0;
 int stage = 0;   
 
-// file handling
+//file handling
 void saveGame() {
     ofstream f("savegame.txt");
     f << name << "\n" << hp << " " << gold << " " << torches << "\n";
@@ -128,7 +126,7 @@ void crossroads() {
 
    
     if (choice == 1) {
-        if (useTorch(&torches)) {                // TOPIC: nested if + pointer (&torches = address)
+        if (useTorch(&torches)) {                //Ropic: nested if + pointer (&torches = address)
             cout << "\n  You light a torch and swim the cold water.\n"
                  << "  You find 10 gold in an old boot! (-2 HP)\n";
             gold += 10; hp -= 2;
@@ -175,15 +173,11 @@ switch (choice){
     pauseStory();
 }
 
-unsigned int seed = 12345;
-int rollDice(int sides) {
-    seed = seed * 1103515245 + 12345;
-    return (seed / 65536) % sides + 1;
-}
+
 
 bool stalactites(){
     cout<<"\n The ceiling RUMBLES. 'Guess the drips (1-10).'\n"<<"'Guess wrong twice and stones will fall!'\n";
-    int secret = rollDice(10);
+    int secret = 7;
     int guesses=2;
     bool safe = false;
     while (guesses>0){
@@ -206,8 +200,8 @@ bool stalactites(){
         }
     }
     if (!safe){
-        int dmg=rollDice(6);
-        cout<<"Stones rain down! You lose"<<dmg<<"HP.\n";
+        int dmg=3;
+        cout<<"You lose "<<dmg<<" HP.\n";
     hp-=dmg;
     }
     pauseStory();
@@ -236,16 +230,16 @@ bool stalactites(){
          
             switch(move){
                 case 1:{
-                int dmg=hasSword ? rollDice(7)+1 :rollDice(4); 
+                int dmg=hasSword ? 5 : 3; 
                 cout<<"You strike for "<<dmg<<"damage!\n";
                 goblinHp-=dmg;
                 break;
             }
             case 2:{
-                int dmg=rollDice(4);
+                int dmg=2;
                 cout<<"Guarded strike for "<<dmg<<"damage.\n";
                 goblinHp-=dmg;
-                int hit= rollDice(3)/2+ 1;
+                int hit=1;
                 cout<<" The goblin scratches you for "<<hit<<"(your guard held!).\n";
                 hp-=hit;
                 break;
@@ -253,7 +247,7 @@ bool stalactites(){
             case 3:
                 if(torches > 0){
                     torches--;
-                    int dmg=rollDice(4)+2;
+                    int dmg=4;
                     cout<<"WHOOSH! The burning torch hits for "<<dmg<<"!\n";
                     goblinHp-=dmg;
                 }
@@ -262,13 +256,12 @@ bool stalactites(){
                 }
                 break;
                 case 4:{
-                int escape=rollDice(10);
-                if (escape>6){
+                if (hp>10){
                     cout<<"You sprint into a side tunnel and escape!\n";
                     ranAway=true;
                 }
                 else{
-                    int hit=rollDice(4);
+                    int hit=2;
                     cout<<"Too slow! It slashes you for "<<hit<<" as you flee!\n";
                     hp -=hit;
                 }
@@ -276,11 +269,11 @@ bool stalactites(){
             }
             default:
                 cout<<"You hesitate... the goblin takes a free swing!\n";
-                hp -=rollDice(4);
+                hp -=2;
         }
-        if(ranAway || goblinHp< 0 || hp <= 0) break;
-        if (goblinHp>0){
-            int hit=rollDice(5);
+        if(ranAway || goblinHp<=0 || hp<=0) break;
+        if (goblinHp>0 && move!=2){
+        int hit=3;
             cout<<"The goblin claws you for "<<hit<<" damage.\n";
             hp -=hit;
         }
@@ -347,7 +340,7 @@ bool ropeBridge() {
 
 //Topic: recursion - this function calls ITSELF
 int unlockDoor(int level){
-    if (level>3) {                            // base case - stops recursion
+    if (level>3) {                            //base case - stops recursion
         cout<<"  The last rune glows. The door rumbles open!\n";
         return 0;
     }
@@ -470,10 +463,10 @@ bool dragonFight() {
 
 
 void gameOver() {
-    cout << "\n   __                         _\n"
-         << "  / _| _ _ _ _ _   _   / _ \\_   ____ _ __\n"
-         << " | |  _ / ` | ' ` _ \\ / _ \\ | | | \\ \\ / / _ \\ '__|\n"
-         << "  \\__|\\_,|| || ||\\__|  \\_/  \\/ \\__|_|\n\n"
+        cout << "\n   ____                         ___\n"
+         << "  / ___| __ _ _ __ ___   ___   / _ \\__   _____ _ __\n"
+         << " | |  _ / _` | '_ ` _ \\ / _ \\ | | | \\ \\ / / _ \\ '__|\n"
+         << "  \\____|\\__,_|_| |_| |_|\\___|  \\___/  \\_/ \\___|_|\n\n"
          << "  Explorer: " << name << "  |  Score: " << score << "\n\n";
 }
 
