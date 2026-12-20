@@ -61,7 +61,7 @@ bool useTorch(int *torchPtr) {
         return true;
     }
     return false;
-}
+} // characters for the game 
 void printCave() {
     cout << "\n"
          << "        .      *         .           *        .      *\n"
@@ -113,7 +113,7 @@ void printGoblin() {
          << "  A WILD GOBLIN ATTACKS!\n"
          << "\n";
 }
-
+// Different adventures according to users choice
 void crossroads() {
     cout << "\n  The tunnel splits into three ways:\n"
          << "  [1] Wet passage (water sounds)\n"
@@ -483,9 +483,9 @@ void victory() {
 
 
 int main() {
+    cout << "\n ======================================== \n";
     cout << "\n  ~~ THE LEGEND OF THE EMERALD HEART ~~\n"
-    << "  A cave adventure written in C++ for students.\n";
-    printCave();
+            << "\n ======================================== \n";
 
     // TOPIC: file handling  offer to resume a saved game
     if (loadGame()) {
