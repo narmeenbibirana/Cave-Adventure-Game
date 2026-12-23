@@ -486,6 +486,7 @@ int main() {
     cout << "\n ======================================== \n";
     cout << "\n  ~~ THE LEGEND OF THE EMERALD HEART ~~\n"
             << "\n ======================================== \n";
+       
 
     // TOPIC: file handling  offer to resume a saved game
     if (loadGame()) {
@@ -514,6 +515,7 @@ int main() {
          << " and holds " << *hpPtr << " HP. Gold: " << goldRef << ")\n";
 
     bool running = true;
+    printCave();
 
     // TOPIC: the main game loop
     while (running) {
